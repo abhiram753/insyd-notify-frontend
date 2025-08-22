@@ -5,11 +5,12 @@ function App() {
   const [notifications, setNotifications] = useState([]);
   const [newContent, setNewContent] = useState(""); // input box
   const userId = "testuser"; // fixed for now
+  const API_BASE = "https://insyd-notify-backend.onrender.com/api"; // deployed backend
 
   // Fetch notifications
   useEffect(() => {
     axios
-      .get(`http://localhost:4000/api/notifications/${userId}`)
+      .get(`${API_BASE}/notifications/${userId}`)
       .then((res) => setNotifications(res.data))
       .catch((err) => console.error(err));
   }, []);
@@ -17,15 +18,13 @@ function App() {
   // Add new notification
   const addNotification = async () => {
     if (!newContent.trim()) return;
-    await axios.post("http://localhost:4000/api/notifications", {
+    await axios.post(`${API_BASE}/notifications`, {
       userId,
       type: "custom",
       content: newContent,
     });
     // Refresh list
-    const res = await axios.get(
-      `http://localhost:4000/api/notifications/${userId}`
-    );
+    const res = await axios.get(`${API_BASE}/notifications/${userId}`);
     setNotifications(res.data);
     setNewContent(""); // clear input
   };
@@ -74,4 +73,3 @@ function App() {
 }
 
 export default App;
-
