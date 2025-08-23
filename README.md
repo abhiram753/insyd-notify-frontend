@@ -12,17 +12,3 @@ It is built with **React + Vite + Tailwind CSS**.
 - Polls periodically for new notifications.
 
 ---
-
-## 🖥 Setup & Run Locally
-
-```bash
-npm install
-npm run dev
-
-📂 Tech Stack
-
-React (Vite)
-
-Axios
-
-Tailwind CSS
