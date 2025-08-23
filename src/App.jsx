@@ -5,28 +5,39 @@ function App() {
   const [notifications, setNotifications] = useState([]);
   const [newContent, setNewContent] = useState(""); // input box
   const userId = "testuser"; // fixed for now
-  const API_BASE = "https://insyd-notify-backend.onrender.com/api"; // deployed backend
 
-  // Fetch notifications
+  // ✅ Backend URL (no extra /api here)
+  const API_BASE = "https://insyd-notify-backend.onrender.com";
+
+  // Fetch notifications (moved to its own function)
+  const fetchNotifications = async () => {
+    try {
+      const res = await axios.get(`${API_BASE}/api/notifications/${userId}`);
+      setNotifications(res.data);
+    } catch (err) {
+      console.error("Error fetching notifications:", err);
+    }
+  };
+
+  // Load notifications on mount
   useEffect(() => {
-    axios
-      .get(`${API_BASE}/notifications/${userId}`)
-      .then((res) => setNotifications(res.data))
-      .catch((err) => console.error(err));
+    fetchNotifications();
   }, []);
 
   // Add new notification
   const addNotification = async () => {
     if (!newContent.trim()) return;
-    await axios.post(`${API_BASE}/notifications`, {
-      userId,
-      type: "custom",
-      content: newContent,
-    });
-    // Refresh list
-    const res = await axios.get(`${API_BASE}/notifications/${userId}`);
-    setNotifications(res.data);
-    setNewContent(""); // clear input
+    try {
+      await axios.post(`${API_BASE}/api/notifications`, {
+        userId,
+        type: "custom",
+        content: newContent,
+      });
+      await fetchNotifications(); // refresh after adding
+      setNewContent(""); // clear input
+    } catch (err) {
+      console.error("Error adding notification:", err);
+    }
   };
 
   return (
@@ -73,3 +84,4 @@ function App() {
 }
 
 export default App;
+
