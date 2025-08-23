@@ -12,3 +12,5 @@ It is built with **React + Vite + Tailwind CSS**.
 - Polls periodically for new notifications.
 
 ---
+
+
